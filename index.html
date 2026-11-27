@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Mammoth Hunters: Tribe</title>
+<title>Mammoth Hunters: Tribe 3D</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  body { overflow: hidden; background: #4fa3e3; font-family: 'Arial Rounded MT Bold', 'Segoe UI', system-ui, sans-serif; color: #fff; touch-action: none; }
+  body { overflow: hidden; background: #5cb8ff; font-family: 'Arial Rounded MT Bold', 'Segoe UI', system-ui, sans-serif; color: #fff; touch-action: none; }
   #game-canvas { display: block; width: 100vw; height: 100vh; }
 
   #top-bar {
@@ -14,26 +14,26 @@
     display: flex; justify-content: space-between; align-items: center; gap: 6px; z-index: 20;
   }
   .res-pill {
-    background: rgba(15, 35, 55, 0.65); backdrop-filter: blur(4px);
+    background: rgba(15, 35, 55, 0.72); backdrop-filter: blur(4px);
     border-radius: 20px; padding: 5px 12px; font-weight: 900; font-size: 14px;
-    display: flex; align-items: center; gap: 6px; box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+    display: flex; align-items: center; gap: 5px; box-shadow: 0 3px 8px rgba(0,0,0,0.25);
   }
   .energy-bar-wrap {
-    background: rgba(15, 35, 55, 0.75); border-radius: 20px; padding: 4px 12px;
+    background: rgba(15, 35, 55, 0.8); border-radius: 20px; padding: 4px 12px;
     display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 14px;
     border: 2px solid rgba(255,255,255,0.25);
   }
-  #camp-ui { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
+    #camp-ui { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
   .side-col-left {
-    position: absolute; top: 65px; left: 12px; display: flex; flex-direction: column; gap: 12px; pointer-events: auto;
+    position: absolute; top: 64px; left: 12px; display: flex; flex-direction: column; gap: 12px; pointer-events: auto;
   }
   .side-col-right {
-    position: absolute; top: 65px; right: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: auto;
+    position: absolute; top: 64px; right: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: auto;
   }
   .circle-btn {
-    width: 54px; height: 54px; border-radius: 50%; background: rgba(20, 30, 45, 0.75);
+    width: 54px; height: 54px; border-radius: 50%; background: rgba(20, 30, 45, 0.78);
     border: 3px solid #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 22px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.35); position: relative;
+    font-size: 21px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.35); position: relative; color: #fff;
   }
   .circle-btn span { font-size: 9px; font-weight: 900; text-shadow: 0 1px 2px #000; }
   .badge-dot {
@@ -60,7 +60,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: space-between;
   }
   .card-title { font-size: 13px; font-weight: 900; color: #333; line-height: 1.15; }
-  .card-icon { font-size: 34px; margin: 6px 0; }
+  .card-icon { font-size: 32px; margin: 6px 0; }
   .card-buy {
     width: 100%; border: none; border-radius: 14px; padding: 7px 4px;
     font-size: 14px; font-weight: 900; color: #fff; background: #9aa0a6;
@@ -73,10 +73,10 @@
   }
   .skill-slot {
     width: 52px; height: 52px; border-radius: 14px; background: rgba(20, 30, 45, 0.55);
-    border: 2px solid rgba(255,255,255,0.4); font-size: 26px;
+    border: 2px solid rgba(255,255,255,0.45); font-size: 25px;
     display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative;
   }
-  .skill-slot.active-skill { border: 3px solid #ffbe0b; background: rgba(255, 190, 11, 0.25); transform: scale(1.08); }
+  .skill-slot.active-skill { border: 3px solid #ffbe0b; background: rgba(255, 190, 11, 0.28); transform: scale(1.08); }
   .skill-cost {
     position: absolute; bottom: -5px; right: -5px; background: #ff2a55; color: #fff;
     font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 8px;
@@ -86,10 +86,10 @@
     background: none; border: none; color: #fff; text-align: center; cursor: pointer;
     font-weight: 900; font-size: 12px; text-shadow: 0 2px 4px #000;
   }
-  #back-camp-btn .fire-ico { font-size: 36px; display: block; }
+  #back-camp-btn .fire-ico { font-size: 34px; display: block; }
   #quiver-stack {
-    position: absolute; right: 14px; top: 42%; transform: translateY(-50%);
-    display: flex; flex-direction: column; gap: 6px; font-size: 26px;
+    position: absolute; right: 14px; top: 44%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 6px; font-size: 25px;
     filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6));
   }
   #crosshair {
@@ -102,14 +102,14 @@
     width: 4px; height: 4px; background: #ff2a2a; border-radius: 50%;
   }
   #armory-modal {
-    position: absolute; inset: 0; background: rgba(10, 18, 28, 0.88);
+    position: absolute; inset: 0; background: rgba(10, 18, 28, 0.9);
     display: none; flex-direction: column; align-items: center; justify-content: space-between;
     padding: 20px 14px 28px; z-index: 30;
   }
   #close-armory {
     align-self: flex-end; background: none; border: none; color: #fff; font-size: 32px; font-weight: 900; cursor: pointer;
   }
-  #armory-preview { font-size: 90px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6)); }
+  #armory-preview { font-size: 88px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6)); }
   #armory-equip-btn {
     padding: 12px 42px; border-radius: 28px; border: 3px solid #fff;
     background: #1b5e20; color: #fff; font-size: 20px; font-weight: 900; cursor: pointer;
@@ -119,7 +119,7 @@
   }
   .wep-cell {
     aspect-ratio: 1; border-radius: 14px; background: #6c757d; border: 3px solid transparent;
-    display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer;
   }
   .wep-cell.unlocked { background: #4caf50; }
   .wep-cell.selected { border-color: #fff; box-shadow: 0 0 12px #fff; }
@@ -139,21 +139,21 @@
 
 <div id="top-bar">
   <div class="energy-bar-wrap">❤️ <span id="ui-energy">20 / 20</span></div>
-  <div class="res-pill">🪙 <span id="ui-coins">100</span></div>
-  <div class="res-pill">💎 <span id="ui-blue-gems">0</span></div>
+  <div class="res-pill">🪙 <span id="ui-coins">150</span></div>
+  <div class="res-pill">💎 <span id="ui-blue-gems">2</span></div>
   <div class="res-pill">♦️ <span id="ui-red-gems">30</span></div>
 </div>
 
 <div id="camp-ui">
   <div class="side-col-left">
-    <button class="circle-btn" id="btn-map-cycle" title="Switch Map">🌀<span id="ui-map-name">PLAINS</span></button>
+    <button class="circle-btn" id="btn-map-cycle">🌀<span id="ui-map-name">PLAINS</span></button>
     <button class="circle-btn" id="btn-spin">🎡<span>READY!</span><div class="badge-dot">!</div></button>
     <button class="circle-btn" id="btn-open-armory">🗡️<span>ARSENAL</span></button>
   </div>
 
   <div class="side-col-right">
     <div id="camp-spear-preview" style="display:flex;flex-direction:column;gap:4px;font-size:24px;"></div>
-    <button class="res-pill" id="btn-extra-spear" style="border:2px solid #fff;cursor:pointer;">💎 1 (+Spear)</button>
+    <button class="res-pill" id="btn-extra-spear" style="border:2px solid #fff;cursor:pointer;color:#fff;">💎 1 (+Spear)</button>
   </div>
 
   <button id="play-btn">PLAY</button>
@@ -199,9 +199,8 @@
   <div id="armory-grid"></div>
 </div>
 
-<script src="https://cloudflare.com"></script>
 <script>
-const SAVE_KEY = 'mh_tribe_ref_v1';
+const SAVE_KEY = 'mh_tribe_offline_3d';
 let state = Object.assign({
   energy: 20, maxEnergy: 20,
   coins: 150, blueGems: 2, redGems: 30,
@@ -225,147 +224,279 @@ const ARMORY = [
 ];
 
 const MAPS = [
-  { name: "PLAINS", sky: 0x6ec6ff, ground: 0x679e65, animals: [
-    { name: "Raccoon", hp: 25, reward: 65, color: 0x4a4e54, scale: 0.7 },
-    { name: "Gazelle", hp: 45, reward: 110, color: 0x9c6644, scale: 1.05 },
-    { name: "Mammoth", hp: 140, reward: 350, color: 0x5c4033, scale: 1.9 }
+  { name: "PLAINS", skyTop: "#56b4f9", skyBot: "#b8e4ff", ground: "#69a165", road: null, animals: [
+    { name: "Raccoon", hp: 25, reward: 65, body: "#4b4f56", accent: "#d9d9d9", w: 1.1, h: 0.85, boss: false },
+    { name: "Gazelle", hp: 45, reward: 110, body: "#a66e46", accent: "#e6ccb2", w: 1.3, h: 1.45, boss: false },
+    { name: "Mammoth", hp: 140, reward: 350, body: "#5c4033", accent: "#f8f9fa", w: 2.8, h: 2.5, boss: true }
   ]},
-  { name: "CITY", sky: 0x4ea8de, ground: 0x495057, animals: [
-    { name: "Wild Boar", hp: 90, reward: 420, color: 0x6f4e37, scale: 1.0 },
-    { name: "Street Bear", hp: 180, reward: 850, color: 0x3d2b1f, scale: 1.4 },
-    { name: "City Mammoth", hp: 420, reward: 2200, color: 0x2b2d42, scale: 2.1 }
+  { name: "CITY", skyTop: "#3a9ad9", skyBot: "#a2d6f9", ground: "#5a626a", road: "#343a40", animals: [
+    { name: "Wild Boar", hp: 90, reward: 420, body: "#6f4e37", accent: "#f8f9fa", w: 1.4, h: 1.1, boss: false },
+    { name: "Street Bear", hp: 180, reward: 850, body: "#3d2b1f", accent: "#8d6e63", w: 1.9, h: 1.8, boss: false },
+    { name: "City Mammoth", hp: 420, reward: 2200, body: "#2b2d42", accent: "#ffbe0b", w: 3.1, h: 2.8, boss: true }
+  ]},
+  { name: "DEEP SEA", skyTop: "#003554", skyBot: "#006494", ground: "#051923", road: null, animals: [
+    { name: "Giant Crab", hp: 260, reward: 1400, body: "#e76f51", accent: "#f4a261", w: 1.8, h: 1.0, boss: false },
+    { name: "Megalodon", hp: 520, reward: 2900, body: "#457b9d", accent: "#a8dadc", w: 2.6, h: 1.6, boss: false },
+    { name: "Leviathan", hp: 1100, reward: 6500, body: "#5a189a", accent: "#e0aaff", w: 3.6, h: 2.7, boss: true }
   ]}
 ];
 
 const canvas = document.getElementById('game-canvas');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 250);
-
-scene.add(new THREE.HemisphereLight(0xffffff, 0x445544, 1.05));
-const sun = new THREE.DirectionalLight(0xffffff, 0.85);
-sun.position.set(15, 30, 20);
-scene.add(sun);
-
-const ground = new THREE.Mesh(
-  new THREE.PlaneGeometry(240, 240),
-  new THREE.MeshStandardMaterial({ color: 0x679e65, roughness: 0.95 })
-);
-ground.rotation.x = -Math.PI / 2;
-scene.add(ground);
-
-const envGroup = new THREE.Group();
-scene.add(envGroup);
-
-function buildEnvironment() {
-  while (envGroup.children.length) envGroup.remove(envGroup.children);
-  const map = MAPS[state.mapIdx];
-  scene.background = new THREE.Color(map.sky);
-  scene.fog = new THREE.Fog(map.sky, 45, 140);
-  ground.material.color.setHex(map.ground);
-
-  if (state.mapIdx === 0) {
-    for (let i = 0; i < 22; i++) {
-      const tree = new THREE.Group();
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.45, 3.2, 6), new THREE.MeshStandardMaterial({ color: 0x6d4c41 }));
-      trunk.position.y = 1.6;
-      const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(2.1, 0), new THREE.MeshStandardMaterial({ color: 0x4f772d }));
-      crown.position.y = 4.2;
-      tree.add(trunk, crown);
-      const angle = (i / 22) * Math.PI * 2;
-      const dist = 22 + (i % 4) * 14;
-      tree.position.set(Math.cos(angle) * dist, 0, Math.sin(angle) * dist - 15);
-      envGroup.add(tree);
-    }
-  } else {
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(16, 220), new THREE.MeshStandardMaterial({ color: 0x343a40 }));
-    road.rotation.x = -Math.PI / 2;
-    road.position.y = 0.02;
-    envGroup.add(road);
-
-    const bColors = [0x4cc9f0, 0xf77f00, 0xfcbf49, 0x90be6d, 0x577590];
-    for (let i = 0; i < 18; i++) {
-      const h = 10 + (i % 4) * 5;
-      const b = new THREE.Mesh(
-        new THREE.BoxGeometry(8, h, 8),
-        new THREE.MeshStandardMaterial({ color: bColors[i % bColors.length] })
-      );
-      const side = i % 2 === 0 ? -15 : 15;
-      b.position.set(side, h / 2, -i * 12 + 15);
-      envGroup.add(b);
-    }
-  }
-}
-const campGroup = new THREE.Group();
-scene.add(campGroup);
-
-function rebuildCamp() {
-  while (campGroup.children.length) campGroup.remove(campGroup.children);
-  const fire = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.4, 7), new THREE.MeshBasicMaterial({ color: 0xff6d00 }));
-  fire.position.set(0, 0.7, 0);
-  campGroup.add(fire);
-
-  const count = Math.min(state.pplLvl, 12);
-  for (let i = 0; i < count; i++) {
-    const man = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 1.15, 10), new THREE.MeshStandardMaterial({ color: 0xffd60a }));
-    body.position.y = 0.6;
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 12), new THREE.MeshStandardMaterial({ color: 0xffd60a }));
-    head.position.y = 1.38;
-    man.add(body, head);
-
-    const ang = (i / count) * Math.PI * 1.4 - 0.5;
-    man.position.set(Math.sin(ang) * 1.6, 0, Math.cos(ang) * 1.6);
-    man.lookAt(0, 0.8, 0);
-    campGroup.add(man);
-  }
-}
-
-const animals = [];
-const animalGroup = new THREE.Group();
-scene.add(animalGroup);
-
-function spawnHerd() {
-  while (animalGroup.children.length) animalGroup.remove(animalGroup.children);
-  animals.length = 0;
-  const defs = MAPS[state.mapIdx].animals;
-
-  for (let i = 0; i < 12; i++) {
-    const type = defs[i % defs.length];
-    const mesh = new THREE.Group();
-    const s = type.scale;
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.1 * s, 0.85 * s, 1.7 * s), new THREE.MeshStandardMaterial({ color: type.color }));
-    body.position.y = 0.65 * s;
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.65 * s, 0.65 * s, 0.7 * s), new THREE.MeshStandardMaterial({ color: type.color }));
-    head.position.set(0, 0.9 * s, 1.0 * s);
-    mesh.add(body, head);
-
-    mesh.position.set((Math.random() - 0.5) * 34, 0, -14 - Math.random() * 32);
-    animalGroup.add(mesh);
-    animals.push({
-      mesh, type, hp: type.hp, radius: 1.35 * s,
-      dir: Math.random() * Math.PI * 2, speed: 1.5 + Math.random() * 1.4
-    });
-  }
-}
+const ctx = canvas.getContext('2d');
+let W = canvas.width = window.innerWidth;
+let H = canvas.height = window.innerHeight;
 
 let mode = 'CAMP';
 let quiver = 5;
 let selectedSkill = 0;
-let camYaw = 0, camPitch = -0.05;
-let isDragging = false, lastPtr = { x: 0, y: 0 }, dragDist = 0;
-const projectiles = [];
+let cam = { x: 0, y: 2.6, z: 0, yaw: 0, pitch: -0.06 };
+let isDragging = false, lastPtr = { x: 0, y: 0 };
 
+// 3D World -> 2D Screen Perspective Projector
+function project3D(wx, wy, wz) {
+  let dx = wx - cam.x;
+  let dy = wy - cam.y;
+  let dz = wz - cam.z;
+
+  const cosY = Math.cos(-cam.yaw), sinY = Math.sin(-cam.yaw);
+  const rx = dx * cosY - dz * sinY;
+  const rz = dx * sinY + dz * cosY;
+
+  const cosP = Math.cos(-cam.pitch), sinP = Math.sin(-cam.pitch);
+  const ry = dy * cosP - rz * sinP;
+  const fz = dy * sinP + rz * cosP;
+
+  if (fz <= 0.3) return null;
+  const fov = Math.min(W, H) * 0.85;
+  const scale = fov / fz;
+  return { x: W * 0.5 + rx * scale, y: H * 0.5 - ry * scale, scale, z: fz };
+}
+let props = [];
+let animals = [];
+let projectiles = [];
+let particles = [];
+
+function buildEnvironment() {
+  props = [];
+  if (state.mapIdx === 0) {
+    for (let i = 0; i < 24; i++) {
+      const ang = (i / 24) * Math.PI * 2;
+      const dist = 20 + (i % 4) * 14;
+      props.push({ type: 'tree', x: Math.cos(ang) * dist, z: Math.sin(ang) * dist + 25, h: 4.5 + (i % 3) });
+    }
+  } else if (state.mapIdx === 1) {
+    const colors = ["#4cc9f0", "#f77f00", "#fcbf49", "#90be6d", "#577590"];
+    for (let i = 0; i < 16; i++) {
+      const side = i % 2 === 0 ? -15 : 15;
+      props.push({ type: 'building', x: side, z: 12 + i * 11, w: 8, h: 11 + (i % 4) * 4, color: colors[i % colors.length] });
+    }
+  } else {
+    for (let i = 0; i < 20; i++) {
+      props.push({ type: 'coral', x: (Math.random() - 0.5) * 65, z: 10 + Math.random() * 65, h: 2.5 + Math.random() * 3 });
+    }
+  }
+}
+
+function spawnHerd() {
+  animals = [];
+  const defs = MAPS[state.mapIdx].animals;
+  for (let i = 0; i < 12; i++) {
+    const t = defs[i % defs.length];
+    animals.push({
+      type: t, hp: t.hp, maxHp: t.hp,
+      x: (Math.random() - 0.5) * 32,
+      z: 18 + Math.random() * 36,
+      dir: Math.random() * Math.PI * 2,
+      speed: 1.6 + Math.random() * 1.4,
+      hitFlash: 0
+    });
+  }
+}
+
+function draw3DScene(time) {
+  const map = MAPS[state.mapIdx];
+  const horizonY = H * 0.5 + Math.tan(cam.pitch) * Math.min(W, H) * 0.85;
+
+  // Sky Gradient
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, Math.max(10, horizonY));
+  skyGrad.addColorStop(0, map.skyTop);
+  skyGrad.addColorStop(1, map.skyBot);
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Ground Plane
+  ctx.fillStyle = map.ground;
+  ctx.fillRect(0, Math.max(0, horizonY), W, H - Math.max(0, horizonY));
+
+  // City Road & Lane Stripes
+  if (map.road) {
+    const p1 = project3D(-7, 0, 1), p2 = project3D(7, 0, 1);
+    const p3 = project3D(7, 0, 90), p4 = project3D(-7, 0, 90);
+    if (p1 && p2 && p3 && p4) {
+      ctx.fillStyle = map.road;
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
+      ctx.fill();
+
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 3;
+      for (let z = 4; z < 80; z += 7) {
+        const s1 = project3D(0, 0, z), s2 = project3D(0, 0, z + 3);
+        if (s1 && s2) {
+          ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.lineTo(s2.x, s2.y); ctx.stroke();
+        }
+      }
+    }
+  }
+
+  // Painter's Algorithm Render Queue (Back to Front)
+  const renderList = [];
+
+  props.forEach(p => {
+    const proj = project3D(p.x, 0, p.z);
+    if (proj) renderList.push({ z: proj.z, draw: () => drawProp(p, proj) });
+  });
+
+  if (mode === 'CAMP') {
+    const fireProj = project3D(0, 0, 7.5);
+    if (fireProj) renderList.push({ z: fireProj.z, draw: () => drawCampfire(fireProj, time) });
+
+    const count = Math.min(state.pplLvl, 12);
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 1.35 - 0.55;
+      const hx = Math.sin(ang) * 2.1;
+      const hz = 7.5 - Math.cos(ang) * 1.9;
+      const hp = project3D(hx, 0, hz);
+      if (hp) renderList.push({ z: hp.z, draw: () => drawTribePerson(hp, i === 0) });
+    }
+  } else {
+    animals.forEach(a => {
+      const ap = project3D(a.x, 0, a.z);
+      if (ap) renderList.push({ z: ap.z, draw: () => drawAnimal(a, ap) });
+    });
+  }
+
+  projectiles.forEach(pr => {
+    const pp = project3D(pr.x, pr.y, pr.z);
+    if (pp) renderList.push({ z: pp.z, draw: () => drawProjectile(pr, pp) });
+  });
+
+  renderList.sort((a, b) => b.z - a.z);
+  renderList.forEach(item => item.draw());
+
+  // Explosion / Hit Particles
+  particles.forEach(pt => {
+    const pp = project3D(pt.x, pt.y, pt.z);
+    if (!pp) return;
+    ctx.fillStyle = pt.color;
+    ctx.beginPath();
+    ctx.arc(pp.x, pp.y, Math.max(2, pt.size * pp.scale), 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function drawProp(p, proj) {
+  const s = proj.scale;
+  if (p.type === 'tree') {
+    ctx.fillStyle = "#6d4c41";
+    ctx.fillRect(proj.x - 0.25 * s, proj.y - 2.2 * s, 0.5 * s, 2.2 * s);
+    ctx.fillStyle = "#4f772d";
+    ctx.beginPath();
+    ctx.arc(proj.x, proj.y - 3.2 * s, 1.5 * s, 0, Math.PI * 2);
+    ctx.fill();
+  } else if (p.type === 'building') {
+    const bw = p.w * s, bh = p.h * s;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(proj.x - bw * 0.5, proj.y - bh, bw, bh);
+    ctx.strokeStyle = "rgba(0,0,0,0.2)";
+    ctx.strokeRect(proj.x - bw * 0.5, proj.y - bh, bw, bh);
+  } else {
+    ctx.fillStyle = "#ff006e";
+    ctx.beginPath();
+    ctx.arc(proj.x, proj.y - s, 1.1 * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawCampfire(proj, time) {
+  const s = proj.scale;
+  const flicker = Math.sin(time * 0.015) * 0.18;
+  // Logs
+  ctx.fillStyle = "#5c3a21";
+  ctx.fillRect(proj.x - 0.8 * s, proj.y - 0.2 * s, 1.6 * s, 0.25 * s);
+  // Flame
+  ctx.fillStyle = "#ff5400";
+  ctx.beginPath();
+  ctx.moveTo(proj.x - 0.65 * s, proj.y - 0.15 * s);
+  ctx.lineTo(proj.x, proj.y - (1.6 + flicker) * s);
+  ctx.lineTo(proj.x + 0.65 * s, proj.y - 0.15 * s);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffbd00";
+  ctx.beginPath();
+  ctx.moveTo(proj.x - 0.35 * s, proj.y - 0.15 * s);
+  ctx.lineTo(proj.x, proj.y - (1.0 + flicker) * s);
+  ctx.lineTo(proj.x + 0.35 * s, proj.y - 0.15 * s);
+  ctx.fill();
+}
+
+function drawTribePerson(proj, isLeader) {
+  const s = proj.scale;
+  // Shadow
+  ctx.fillStyle = "rgba(0,0,0,0.25)";
+  ctx.beginPath(); ctx.ellipse(proj.x, proj.y, 0.45 * s, 0.16 * s, 0, 0, Math.PI * 2); ctx.fill();
+  // Yellow Body
+  ctx.fillStyle = isLeader ? "#ffd60a" : "#ffc300";
+  ctx.beginPath();
+  ctx.roundRect(proj.x - 0.34 * s, proj.y - 1.35 * s, 0.68 * s, 1.1 * s, 0.2 * s);
+  ctx.fill();
+  // Head
+  ctx.beginPath();
+  ctx.arc(proj.x, proj.y - 1.65 * s, 0.32 * s, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function drawAnimal(a, proj) {
+  const s = proj.scale;
+  const w = a.type.w * s, h = a.type.h * s;
+  ctx.fillStyle = "rgba(0,0,0,0.25)";
+  ctx.beginPath(); ctx.ellipse(proj.x, proj.y, w * 0.55, h * 0.15, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = a.hitFlash > 0 ? "#ffffff" : a.type.body;
+  ctx.beginPath();
+  ctx.roundRect(proj.x - w * 0.5, proj.y - h, w, h * 0.85, 0.2 * s);
+  ctx.fill();
+
+  // Tusks / Markings
+  ctx.fillStyle = a.type.accent;
+  ctx.fillRect(proj.x - w * 0.35, proj.y - h * 0.45, w * 0.7, h * 0.14);
+
+  // HP Bar above damaged or boss animals
+  if (a.hp < a.maxHp || a.type.boss) {
+    const bw = Math.max(36, w * 0.9);
+    ctx.fillStyle = "rgba(0,0,0,0.65)";
+    ctx.fillRect(proj.x - bw * 0.5, proj.y - h - 14, bw, 6);
+    ctx.fillStyle = "#ff2a55";
+    ctx.fillRect(proj.x - bw * 0.5, proj.y - h - 14, bw * Math.max(0, a.hp / a.maxHp), 6);
+  }
+}
+
+function drawProjectile(pr, proj) {
+  const s = proj.scale;
+  ctx.fillStyle = pr.color;
+  if (pr.skill === 0) {
+    ctx.fillRect(proj.x - 0.08 * s, proj.y - 0.6 * s, 0.16 * s, 1.2 * s);
+  } else {
+    ctx.beginPath();
+    ctx.arc(proj.x, proj.y, 0.45 * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
 function enterCamp() {
   mode = 'CAMP';
   document.getElementById('camp-ui').style.display = 'block';
   document.getElementById('hunt-ui').style.display = 'none';
-  campGroup.visible = true;
-  camera.position.set(0, 3.1, 5.2);
-  camera.lookAt(0, 1.1, -6);
+  cam = { x: 0, y: 2.8, z: 0, yaw: 0, pitch: -0.14 };
   updateUI();
 }
 
@@ -375,18 +506,15 @@ function startHunt() {
   save();
   mode = 'HUNT';
   quiver = 4 + Math.min(state.pplLvl, 6);
-  camYaw = 0; camPitch = -0.04;
+  cam = { x: 0, y: 2.1, z: 0, yaw: 0, pitch: -0.05 };
   document.getElementById('camp-ui').style.display = 'none';
   document.getElementById('hunt-ui').style.display = 'block';
-  campGroup.visible = false;
-  camera.position.set(0, 2.2, 4);
   spawnHerd();
   updateUI();
 }
 
 function throwProjectile() {
   if (mode !== 'HUNT' || quiver <= 0) return;
-
   if (selectedSkill > 0) {
     const cost = selectedSkill >= 3 ? 10 : 5;
     if (state.redGems < cost) { selectedSkill = 0; updateUI(); return; }
@@ -395,45 +523,42 @@ function throwProjectile() {
     quiver--;
   }
 
-  const skillColors = [0xd4a373, 0x2b2d42, 0xff5400, 0x00b4d8, 0x7209b7];
-  const proj = new THREE.Mesh(
-    selectedSkill === 0 ? new THREE.CylinderGeometry(0.05, 0.05, 1.8, 6) : new THREE.SphereGeometry(0.45, 10, 10),
-    new THREE.MeshBasicMaterial({ color: skillColors[selectedSkill] })
-  );
-  proj.position.copy(camera.position);
+  const colors = ["#e09f3e", "#2b2d42", "#ff5400", "#00b4d8", "#9d4edd"];
+  const speed = 42;
+  const vx = Math.sin(cam.yaw) * Math.cos(cam.pitch) * speed;
+  const vy = (Math.sin(cam.pitch) + 0.16) * speed;
+  const vz = Math.cos(cam.yaw) * Math.cos(cam.pitch) * speed;
 
-  const forward = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
-  forward.y += 0.14;
-  const speed = 38;
   const wepMult = ARMORY[state.equippedWeapon].mult;
   const skillMult = [1, 3.5, 4.5, 6, 8][selectedSkill];
   const dmg = Math.round((12 + state.wepLvl * 8) * wepMult * skillMult);
 
-  scene.add(proj);
-  projectiles.push({ mesh: proj, vel: forward.multiplyScalar(speed), dmg, aoe: selectedSkill > 0 });
+  projectiles.push({
+    x: cam.x, y: cam.y - 0.2, z: cam.z + 0.5,
+    vx, vy, vz, dmg, skill: selectedSkill, aoe: selectedSkill > 0, color: colors[selectedSkill]
+  });
   updateUI();
 }
 
 canvas.addEventListener('pointerdown', (e) => {
   if (mode !== 'HUNT') return;
   isDragging = true;
-  dragDist = 0;
   lastPtr = { x: e.clientX, y: e.clientY };
 });
 window.addEventListener('pointermove', (e) => {
   if (!isDragging || mode !== 'HUNT') return;
   const dx = e.clientX - lastPtr.x;
   const dy = e.clientY - lastPtr.y;
-  dragDist += Math.hypot(dx, dy);
   lastPtr = { x: e.clientX, y: e.clientY };
-  camYaw -= dx * 0.0045;
-  camPitch = Math.max(-0.45, Math.min(0.45, camPitch - dy * 0.0045));
+  cam.yaw += dx * 0.004;
+  cam.pitch = Math.max(-0.4, Math.min(0.4, cam.pitch - dy * 0.004));
 });
 window.addEventListener('pointerup', () => {
   if (!isDragging) return;
   isDragging = false;
   if (mode === 'HUNT') throwProjectile();
 });
+
 function getWepCost() { return Math.round(100 * Math.pow(1.45, state.wepLvl - 1)); }
 function getPplCost() { return Math.round(100 * Math.pow(1.45, state.pplLvl - 1)); }
 function getVltCost() { return Math.round(50 * Math.pow(1.6, state.vaultMult - 1)); }
@@ -467,7 +592,7 @@ function updateUI() {
   document.getElementById('buy-vlt').classList.toggle('affordable', state.coins >= getVltCost());
 
   const maxQ = 4 + Math.min(state.pplLvl, 6);
-  document.getElementById('camp-spear-preview').innerHTML = '🗡️'.repeat(Math.min(maxQ, 5)).split('').map(() => '<div>🗡️</div>').join('');
+  document.getElementById('camp-spear-preview').innerHTML = Array(Math.min(maxQ, 5)).fill('<div>🗡️</div>').join('');
   document.getElementById('quiver-stack').innerHTML = Array(Math.max(0, quiver)).fill('<div>🗡️</div>').join('');
 
   document.querySelectorAll('.skill-slot').forEach((el, i) => {
@@ -477,35 +602,13 @@ function updateUI() {
 
 document.getElementById('play-btn').onclick = startHunt;
 document.getElementById('back-camp-btn').onclick = enterCamp;
-
-document.getElementById('buy-wep').onclick = () => {
-  const c = getWepCost();
-  if (state.coins >= c) { state.coins -= c; state.wepLvl++; save(); updateUI(); }
-};
-document.getElementById('buy-ppl').onclick = () => {
-  const c = getPplCost();
-  if (state.coins >= c) { state.coins -= c; state.pplLvl++; rebuildCamp(); save(); updateUI(); }
-};
-document.getElementById('buy-vlt').onclick = () => {
-  const c = getVltCost();
-  if (state.coins >= c) { state.coins -= c; state.vaultMult++; save(); updateUI(); }
-};
-document.getElementById('btn-map-cycle').onclick = () => {
-  state.mapIdx = (state.mapIdx + 1) % MAPS.length;
-  buildEnvironment(); save(); updateUI();
-};
-document.getElementById('btn-spin').onclick = () => {
-  state.coins += 120 * state.vaultMult;
-  state.redGems += 5;
-  popText(`+${120 * state.vaultMult} 🪙  +5 ♦️`, window.innerWidth * 0.3, 160);
-  save(); updateUI();
-};
-document.getElementById('btn-extra-spear').onclick = () => {
-  if (state.blueGems >= 1) { state.blueGems--; state.pplLvl++; rebuildCamp(); save(); updateUI(); }
-};
-document.querySelectorAll('.skill-slot').forEach(slot => {
-  slot.onclick = () => { selectedSkill = Number(slot.dataset.skill); updateUI(); };
-});
+document.getElementById('buy-wep').onclick = () => { const c = getWepCost(); if (state.coins >= c) { state.coins -= c; state.wepLvl++; save(); updateUI(); } };
+document.getElementById('buy-ppl').onclick = () => { const c = getPplCost(); if (state.coins >= c) { state.coins -= c; state.pplLvl++; save(); updateUI(); } };
+document.getElementById('buy-vlt').onclick = () => { const c = getVltCost(); if (state.coins >= c) { state.coins -= c; state.vaultMult++; save(); updateUI(); } };
+document.getElementById('btn-map-cycle').onclick = () => { state.mapIdx = (state.mapIdx + 1) % MAPS.length; buildEnvironment(); save(); updateUI(); };
+document.getElementById('btn-spin').onclick = () => { state.coins += 120 * state.vaultMult; state.redGems += 5; popText(`+${120 * state.vaultMult} 🪙  +5 ♦️`, W * 0.35, 160); save(); updateUI(); };
+document.getElementById('btn-extra-spear').onclick = () => { if (state.blueGems >= 1) { state.blueGems--; state.pplLvl++; save(); updateUI(); } };
+document.querySelectorAll('.skill-slot').forEach(slot => { slot.onclick = () => { selectedSkill = Number(slot.dataset.skill); updateUI(); }; });
 
 const armoryModal = document.getElementById('armory-modal');
 function renderArmory() {
@@ -516,13 +619,8 @@ function renderArmory() {
     cell.className = 'wep-cell' + (state.unlockedWeapons[i] ? ' unlocked' : '') + (state.equippedWeapon === i ? ' selected' : '');
     cell.textContent = w.icon;
     cell.onclick = () => {
-      if (state.unlockedWeapons[i]) {
-        state.equippedWeapon = i;
-      } else if (state.redGems >= w.cost) {
-        state.redGems -= w.cost;
-        state.unlockedWeapons[i] = true;
-        state.equippedWeapon = i;
-      }
+      if (state.unlockedWeapons[i]) state.equippedWeapon = i;
+      else if (state.redGems >= w.cost) { state.redGems -= w.cost; state.unlockedWeapons[i] = true; state.equippedWeapon = i; }
       save(); renderArmory(); updateUI();
     };
     grid.appendChild(cell);
@@ -541,38 +639,35 @@ function loop(now) {
   lastT = now;
 
   if (mode === 'HUNT') {
-    camera.rotation.order = 'YXZ';
-    camera.rotation.y = camYaw;
-    camera.rotation.x = camPitch;
-
     animals.forEach(a => {
-      a.mesh.position.x += Math.cos(a.dir) * a.speed * dt;
-      a.mesh.position.z += Math.sin(a.dir) * a.speed * dt;
-      a.mesh.rotation.y = -a.dir + Math.PI / 2;
-      if (Math.abs(a.mesh.position.x) > 22 || a.mesh.position.z > -6 || a.mesh.position.z < -55) {
-        a.dir += Math.PI * 0.85;
-      }
+      a.x += Math.cos(a.dir) * a.speed * dt;
+      a.z += Math.sin(a.dir) * a.speed * dt;
+      if (a.hitFlash > 0) a.hitFlash -= dt;
+      if (Math.abs(a.x) > 20 || a.z < 10 || a.z > 58) a.dir += Math.PI * 0.85;
     });
 
     for (let i = projectiles.length - 1; i >= 0; i--) {
       const p = projectiles[i];
-      p.vel.y -= 14 * dt;
-      p.mesh.position.addScaledVector(p.vel, dt);
-      p.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p.vel.clone().normalize());
+      p.vy -= 14 * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
 
       let hit = false;
       for (let j = animals.length - 1; j >= 0; j--) {
         const a = animals[j];
-        const hitDist = p.aoe ? a.radius + 3.2 : a.radius;
-        if (p.mesh.position.distanceTo(a.mesh.position.clone().add(new THREE.Vector3(0, 0.8, 0))) < hitDist) {
+        const dist = Math.hypot(p.x - a.x, p.z - a.z);
+        const hitRad = p.aoe ? a.type.w * 2.2 : a.type.w * 0.95;
+        if (dist < hitRad && p.y <= a.type.h + 0.6) {
           a.hp -= p.dmg;
-          popText(`-${p.dmg}`, window.innerWidth / 2, window.innerHeight / 2 - 20);
+          a.hitFlash = 0.12;
+          popText(`-${p.dmg}`, W * 0.5, H * 0.46);
           hit = true;
+          for (let k = 0; k < 6; k++) {
+            particles.push({ x: a.x, y: a.type.h * 0.5, z: a.z, vx: (Math.random()-0.5)*6, vy: Math.random()*5, vz: (Math.random()-0.5)*6, size: 0.25, color: p.color, life: 0.4 });
+          }
           if (a.hp <= 0) {
             const gain = a.type.reward * state.vaultMult;
             state.coins += gain;
-            popText(`+${gain} 🪙`, window.innerWidth / 2, window.innerHeight / 2 - 50);
-            animalGroup.remove(a.mesh);
+            popText(`+${gain} 🪙`, W * 0.5, H * 0.4);
             animals.splice(j, 1);
             save(); updateUI();
           }
@@ -580,8 +675,7 @@ function loop(now) {
         }
       }
 
-      if (hit || p.mesh.position.y <= 0 || p.mesh.position.z < -90) {
-        scene.remove(p.mesh);
+      if (hit || p.y <= 0 || p.z > 85) {
         projectiles.splice(i, 1);
         if (quiver <= 0 && projectiles.length === 0 && mode === 'HUNT') {
           setTimeout(enterCamp, 600);
@@ -590,17 +684,18 @@ function loop(now) {
     }
   }
 
-  renderer.render(scene, camera);
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const pt = particles[i];
+    pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.z += pt.vz * dt;
+    pt.life -= dt;
+    if (pt.life <= 0) particles.splice(i, 1);
+  }
+
+  draw3DScene(now);
 }
 
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
+window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
 buildEnvironment();
-rebuildCamp();
 enterCamp();
 loop(lastT);
 </script>
