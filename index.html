@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mammoth Hunters: Tribe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  body { overflow: hidden; background: #4fa3e3; font-family: 'Arial Rounded MT Bold', 'Segoe UI', system-ui, sans-serif; color: #fff; touch-action: none; }
+  #game-canvas { display: block; width: 100vw; height: 100vh; }
+
+  #top-bar {
+    position: absolute; top: 10px; left: 10px; right: 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px; z-index: 20;
+  }
+  .res-pill {
+    background: rgba(15, 35, 55, 0.65); backdrop-filter: blur(4px);
+    border-radius: 20px; padding: 5px 12px; font-weight: 900; font-size: 14px;
+    display: flex; align-items: center; gap: 6px; box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  }
+  .energy-bar-wrap {
+    background: rgba(15, 35, 55, 0.75); border-radius: 20px; padding: 4px 12px;
+    display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 14px;
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+  #camp-ui { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
+  .side-col-left {
+    position: absolute; top: 65px; left: 12px; display: flex; flex-direction: column; gap: 12px; pointer-events: auto;
+  }
+  .side-col-right {
+    position: absolute; top: 65px; right: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: auto;
+  }
+  .circle-btn {
+    width: 54px; height: 54px; border-radius: 50%; background: rgba(20, 30, 45, 0.75);
+    border: 3px solid #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 22px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.35); position: relative;
+  }
+  .circle-btn span { font-size: 9px; font-weight: 900; text-shadow: 0 1px 2px #000; }
+  .badge-dot {
+    position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; border-radius: 50%;
+    background: #ff2a55; color: #fff; font-size: 11px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; border: 2px solid #fff;
+  }
+  #play-btn {
+    position: absolute; bottom: 205px; left: 50%; transform: translateX(-50%);
+    width: min(72vw, 270px); height: 64px; border-radius: 34px;
+    background: linear-gradient(180deg, #38d649, #24b336); border: 4px solid #fff;
+    color: #fff; font-size: 28px; font-weight: 900; letter-spacing: 1px;
+    box-shadow: 0 7px 0 #188025, 0 12px 20px rgba(0,0,0,0.35);
+    cursor: pointer; pointer-events: auto; text-shadow: 0 2px 3px rgba(0,0,0,0.3);
+  }
+  #play-btn:active { transform: translate(-50%, 4px); box-shadow: 0 3px 0 #188025; }
+  #cards-row {
+    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; width: min(95vw, 440px); pointer-events: auto;
+  }
+  .upg-card {
+    flex: 1; background: #f8f9fa; border-radius: 18px; padding: 10px 6px 8px;
+    color: #2b2d42; text-align: center; box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+  .card-title { font-size: 13px; font-weight: 900; color: #333; line-height: 1.15; }
+  .card-icon { font-size: 34px; margin: 6px 0; }
+  .card-buy {
+    width: 100%; border: none; border-radius: 14px; padding: 7px 4px;
+    font-size: 14px; font-weight: 900; color: #fff; background: #9aa0a6;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .card-buy.affordable { background: linear-gradient(180deg, #38d649, #24b336); box-shadow: 0 3px 0 #188025; }
+  #hunt-ui { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 15; }
+  #left-skills {
+    position: absolute; top: 55px; left: 10px; display: flex; flex-direction: column; gap: 10px; pointer-events: auto;
+  }
+  .skill-slot {
+    width: 52px; height: 52px; border-radius: 14px; background: rgba(20, 30, 45, 0.55);
+    border: 2px solid rgba(255,255,255,0.4); font-size: 26px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative;
+  }
+  .skill-slot.active-skill { border: 3px solid #ffbe0b; background: rgba(255, 190, 11, 0.25); transform: scale(1.08); }
+  .skill-cost {
+    position: absolute; bottom: -5px; right: -5px; background: #ff2a55; color: #fff;
+    font-size: 10px; font-weight: 900; padding: 1px 5px; border-radius: 8px;
+  }
+  #back-camp-btn {
+    position: absolute; top: 52px; right: 12px; pointer-events: auto;
+    background: none; border: none; color: #fff; text-align: center; cursor: pointer;
+    font-weight: 900; font-size: 12px; text-shadow: 0 2px 4px #000;
+  }
+  #back-camp-btn .fire-ico { font-size: 36px; display: block; }
+  #quiver-stack {
+    position: absolute; right: 14px; top: 42%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 6px; font-size: 26px;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6));
+  }
+  #crosshair {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 26px; height: 26px; border: 3px solid #ff2a2a; border-radius: 50%;
+    pointer-events: none; box-shadow: 0 0 6px rgba(255,0,0,0.6);
+  }
+  #crosshair::after {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 4px; height: 4px; background: #ff2a2a; border-radius: 50%;
+  }
+  #armory-modal {
+    position: absolute; inset: 0; background: rgba(10, 18, 28, 0.88);
+    display: none; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 20px 14px 28px; z-index: 30;
+  }
+  #close-armory {
+    align-self: flex-end; background: none; border: none; color: #fff; font-size: 32px; font-weight: 900; cursor: pointer;
+  }
+  #armory-preview { font-size: 90px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.6)); }
+  #armory-equip-btn {
+    padding: 12px 42px; border-radius: 28px; border: 3px solid #fff;
+    background: #1b5e20; color: #fff; font-size: 20px; font-weight: 900; cursor: pointer;
+  }
+  #armory-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: min(96vw, 420px);
+  }
+  .wep-cell {
+    aspect-ratio: 1; border-radius: 14px; background: #6c757d; border: 3px solid transparent;
+    display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer;
+  }
+  .wep-cell.unlocked { background: #4caf50; }
+  .wep-cell.selected { border-color: #fff; box-shadow: 0 0 12px #fff; }
+  .float-txt {
+    position: absolute; font-weight: 900; font-size: 20px; color: #ffe600;
+    text-shadow: 0 2px 4px #000; pointer-events: none; animation: popUp 0.7s ease-out forwards; z-index: 25;
+  }
+  @keyframes popUp {
+    0% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; transform: translate(-50%, -45px); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="game-canvas"></canvas>
+
+<div id="top-bar">
+  <div class="energy-bar-wrap">❤️ <span id="ui-energy">20 / 20</span></div>
+  <div class="res-pill">🪙 <span id="ui-coins">100</span></div>
+  <div class="res-pill">💎 <span id="ui-blue-gems">0</span></div>
+  <div class="res-pill">♦️ <span id="ui-red-gems">30</span></div>
+</div>
+
+<div id="camp-ui">
+  <div class="side-col-left">
+    <button class="circle-btn" id="btn-map-cycle" title="Switch Map">🌀<span id="ui-map-name">PLAINS</span></button>
+    <button class="circle-btn" id="btn-spin">🎡<span>READY!</span><div class="badge-dot">!</div></button>
+    <button class="circle-btn" id="btn-open-armory">🗡️<span>ARSENAL</span></button>
+  </div>
+
+  <div class="side-col-right">
+    <div id="camp-spear-preview" style="display:flex;flex-direction:column;gap:4px;font-size:24px;"></div>
+    <button class="res-pill" id="btn-extra-spear" style="border:2px solid #fff;cursor:pointer;">💎 1 (+Spear)</button>
+  </div>
+
+  <button id="play-btn">PLAY</button>
+
+  <div id="cards-row">
+    <div class="upg-card">
+      <div class="card-title">WEAPON<br><span id="lbl-wep-lvl">Lv.1</span></div>
+      <div class="card-icon">🗡️</div>
+      <button class="card-buy" id="buy-wep">🪙 <span id="cost-wep">100</span></button>
+    </div>
+    <div class="upg-card">
+      <div class="card-title">PEOPLE<br><span id="lbl-ppl-lvl">Lv.1</span></div>
+      <div class="card-icon">🧍🧍🧍</div>
+      <button class="card-buy" id="buy-ppl">🪙 <span id="cost-ppl">100</span></button>
+    </div>
+    <div class="upg-card">
+      <div class="card-title">VAULT<br><span id="lbl-vlt-lvl">x1</span></div>
+      <div class="card-icon">🧰</div>
+      <button class="card-buy" id="buy-vlt">🪙 <span id="cost-vlt">50</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="hunt-ui">
+  <div id="left-skills">
+    <div class="skill-slot active-skill" data-skill="0">🗡️</div>
+    <div class="skill-slot" data-skill="1">💣<span class="skill-cost">♦️5</span></div>
+    <div class="skill-slot" data-skill="2">🔥<span class="skill-cost">♦️5</span></div>
+    <div class="skill-slot" data-skill="3">❄️<span class="skill-cost">♦️10</span></div>
+    <div class="skill-slot" data-skill="4">🌀<span class="skill-cost">♦️10</span></div>
+  </div>
+
+  <button id="back-camp-btn"><span class="fire-ico">🔥</span>Back to<br>Camp</button>
+  <div id="quiver-stack"></div>
+  <div id="crosshair"></div>
+</div>
+
+<div id="armory-modal">
+  <button id="close-armory">✕</button>
+  <div id="armory-preview">🗡️</div>
+  <div id="armory-name" style="font-size:20px;font-weight:900;">Stone Spear (1.0x DMG)</div>
+  <button id="armory-equip-btn">EQUIPPED</button>
+  <div id="armory-grid"></div>
+</div>
+
+<script src="https://cloudflare.com"></script>
+<script>
+const SAVE_KEY = 'mh_tribe_ref_v1';
+let state = Object.assign({
+  energy: 20, maxEnergy: 20,
+  coins: 150, blueGems: 2, redGems: 30,
+  wepLvl: 1, pplLvl: 1, vaultMult: 1,
+  mapIdx: 0, equippedWeapon: 0,
+  unlockedWeapons: [true, true, true, false, false, false, false, false, false, false]
+}, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'));
+function save() { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+
+const ARMORY = [
+  { name: "Stone Spear", icon: "🗡️", mult: 1.0, cost: 0 },
+  { name: "Iron Gladius", icon: "⚔️", mult: 1.4, cost: 10 },
+  { name: "Tribe Bomb", icon: "💣", mult: 2.0, cost: 15 },
+  { name: "Titan Hammer", icon: "🔨", mult: 2.6, cost: 20 },
+  { name: "Aqua Vortex", icon: "🌀", mult: 3.2, cost: 25 },
+  { name: "Venom Staff", icon: "🧪", mult: 4.0, cost: 30 },
+  { name: "Frost Scepter", icon: "❄️", mult: 4.8, cost: 40 },
+  { name: "Solar Fireball", icon: "🔥", mult: 5.8, cost: 50 },
+  { name: "Winged Saber", icon: "🪽", mult: 7.0, cost: 65 },
+  { name: "Void Singularity", icon: "🟣", mult: 9.0, cost: 85 }
+];
+
+const MAPS = [
+  { name: "PLAINS", sky: 0x6ec6ff, ground: 0x679e65, animals: [
+    { name: "Raccoon", hp: 25, reward: 65, color: 0x4a4e54, scale: 0.7 },
+    { name: "Gazelle", hp: 45, reward: 110, color: 0x9c6644, scale: 1.05 },
+    { name: "Mammoth", hp: 140, reward: 350, color: 0x5c4033, scale: 1.9 }
+  ]},
+  { name: "CITY", sky: 0x4ea8de, ground: 0x495057, animals: [
+    { name: "Wild Boar", hp: 90, reward: 420, color: 0x6f4e37, scale: 1.0 },
+    { name: "Street Bear", hp: 180, reward: 850, color: 0x3d2b1f, scale: 1.4 },
+    { name: "City Mammoth", hp: 420, reward: 2200, color: 0x2b2d42, scale: 2.1 }
+  ]}
+];
+
+const canvas = document.getElementById('game-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 250);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445544, 1.05));
+const sun = new THREE.DirectionalLight(0xffffff, 0.85);
+sun.position.set(15, 30, 20);
+scene.add(sun);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(240, 240),
+  new THREE.MeshStandardMaterial({ color: 0x679e65, roughness: 0.95 })
+);
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+
+const envGroup = new THREE.Group();
+scene.add(envGroup);
+
+function buildEnvironment() {
+  while (envGroup.children.length) envGroup.remove(envGroup.children);
+  const map = MAPS[state.mapIdx];
+  scene.background = new THREE.Color(map.sky);
+  scene.fog = new THREE.Fog(map.sky, 45, 140);
+  ground.material.color.setHex(map.ground);
+
+  if (state.mapIdx === 0) {
+    for (let i = 0; i < 22; i++) {
+      const tree = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.45, 3.2, 6), new THREE.MeshStandardMaterial({ color: 0x6d4c41 }));
+      trunk.position.y = 1.6;
+      const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(2.1, 0), new THREE.MeshStandardMaterial({ color: 0x4f772d }));
+      crown.position.y = 4.2;
+      tree.add(trunk, crown);
+      const angle = (i / 22) * Math.PI * 2;
+      const dist = 22 + (i % 4) * 14;
+      tree.position.set(Math.cos(angle) * dist, 0, Math.sin(angle) * dist - 15);
+      envGroup.add(tree);
+    }
+  } else {
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(16, 220), new THREE.MeshStandardMaterial({ color: 0x343a40 }));
+    road.rotation.x = -Math.PI / 2;
+    road.position.y = 0.02;
+    envGroup.add(road);
+
+    const bColors = [0x4cc9f0, 0xf77f00, 0xfcbf49, 0x90be6d, 0x577590];
+    for (let i = 0; i < 18; i++) {
+      const h = 10 + (i % 4) * 5;
+      const b = new THREE.Mesh(
+        new THREE.BoxGeometry(8, h, 8),
+        new THREE.MeshStandardMaterial({ color: bColors[i % bColors.length] })
+      );
+      const side = i % 2 === 0 ? -15 : 15;
+      b.position.set(side, h / 2, -i * 12 + 15);
+      envGroup.add(b);
+    }
+  }
+}
+const campGroup = new THREE.Group();
+scene.add(campGroup);
+
+function rebuildCamp() {
+  while (campGroup.children.length) campGroup.remove(campGroup.children);
+  const fire = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.4, 7), new THREE.MeshBasicMaterial({ color: 0xff6d00 }));
+  fire.position.set(0, 0.7, 0);
+  campGroup.add(fire);
+
+  const count = Math.min(state.pplLvl, 12);
+  for (let i = 0; i < count; i++) {
+    const man = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 1.15, 10), new THREE.MeshStandardMaterial({ color: 0xffd60a }));
+    body.position.y = 0.6;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.26, 12, 12), new THREE.MeshStandardMaterial({ color: 0xffd60a }));
+    head.position.y = 1.38;
+    man.add(body, head);
+
+    const ang = (i / count) * Math.PI * 1.4 - 0.5;
+    man.position.set(Math.sin(ang) * 1.6, 0, Math.cos(ang) * 1.6);
+    man.lookAt(0, 0.8, 0);
+    campGroup.add(man);
+  }
+}
+
+const animals = [];
+const animalGroup = new THREE.Group();
+scene.add(animalGroup);
+
+function spawnHerd() {
+  while (animalGroup.children.length) animalGroup.remove(animalGroup.children);
+  animals.length = 0;
+  const defs = MAPS[state.mapIdx].animals;
+
+  for (let i = 0; i < 12; i++) {
+    const type = defs[i % defs.length];
+    const mesh = new THREE.Group();
+    const s = type.scale;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.1 * s, 0.85 * s, 1.7 * s), new THREE.MeshStandardMaterial({ color: type.color }));
+    body.position.y = 0.65 * s;
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.65 * s, 0.65 * s, 0.7 * s), new THREE.MeshStandardMaterial({ color: type.color }));
+    head.position.set(0, 0.9 * s, 1.0 * s);
+    mesh.add(body, head);
+
+    mesh.position.set((Math.random() - 0.5) * 34, 0, -14 - Math.random() * 32);
+    animalGroup.add(mesh);
+    animals.push({
+      mesh, type, hp: type.hp, radius: 1.35 * s,
+      dir: Math.random() * Math.PI * 2, speed: 1.5 + Math.random() * 1.4
+    });
+  }
+}
+
+let mode = 'CAMP';
+let quiver = 5;
+let selectedSkill = 0;
+let camYaw = 0, camPitch = -0.05;
+let isDragging = false, lastPtr = { x: 0, y: 0 }, dragDist = 0;
+const projectiles = [];
+
+function enterCamp() {
+  mode = 'CAMP';
+  document.getElementById('camp-ui').style.display = 'block';
+  document.getElementById('hunt-ui').style.display = 'none';
+  campGroup.visible = true;
+  camera.position.set(0, 3.1, 5.2);
+  camera.lookAt(0, 1.1, -6);
+  updateUI();
+}
+
+function startHunt() {
+  if (state.energy <= 0) { alert("Out of energy!"); return; }
+  state.energy--;
+  save();
+  mode = 'HUNT';
+  quiver = 4 + Math.min(state.pplLvl, 6);
+  camYaw = 0; camPitch = -0.04;
+  document.getElementById('camp-ui').style.display = 'none';
+  document.getElementById('hunt-ui').style.display = 'block';
+  campGroup.visible = false;
+  camera.position.set(0, 2.2, 4);
+  spawnHerd();
+  updateUI();
+}
+
+function throwProjectile() {
+  if (mode !== 'HUNT' || quiver <= 0) return;
+
+  if (selectedSkill > 0) {
+    const cost = selectedSkill >= 3 ? 10 : 5;
+    if (state.redGems < cost) { selectedSkill = 0; updateUI(); return; }
+    state.redGems -= cost;
+  } else {
+    quiver--;
+  }
+
+  const skillColors = [0xd4a373, 0x2b2d42, 0xff5400, 0x00b4d8, 0x7209b7];
+  const proj = new THREE.Mesh(
+    selectedSkill === 0 ? new THREE.CylinderGeometry(0.05, 0.05, 1.8, 6) : new THREE.SphereGeometry(0.45, 10, 10),
+    new THREE.MeshBasicMaterial({ color: skillColors[selectedSkill] })
+  );
+  proj.position.copy(camera.position);
+
+  const forward = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
+  forward.y += 0.14;
+  const speed = 38;
+  const wepMult = ARMORY[state.equippedWeapon].mult;
+  const skillMult = [1, 3.5, 4.5, 6, 8][selectedSkill];
+  const dmg = Math.round((12 + state.wepLvl * 8) * wepMult * skillMult);
+
+  scene.add(proj);
+  projectiles.push({ mesh: proj, vel: forward.multiplyScalar(speed), dmg, aoe: selectedSkill > 0 });
+  updateUI();
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (mode !== 'HUNT') return;
+  isDragging = true;
+  dragDist = 0;
+  lastPtr = { x: e.clientX, y: e.clientY };
+});
+window.addEventListener('pointermove', (e) => {
+  if (!isDragging || mode !== 'HUNT') return;
+  const dx = e.clientX - lastPtr.x;
+  const dy = e.clientY - lastPtr.y;
+  dragDist += Math.hypot(dx, dy);
+  lastPtr = { x: e.clientX, y: e.clientY };
+  camYaw -= dx * 0.0045;
+  camPitch = Math.max(-0.45, Math.min(0.45, camPitch - dy * 0.0045));
+});
+window.addEventListener('pointerup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  if (mode === 'HUNT') throwProjectile();
+});
+function getWepCost() { return Math.round(100 * Math.pow(1.45, state.wepLvl - 1)); }
+function getPplCost() { return Math.round(100 * Math.pow(1.45, state.pplLvl - 1)); }
+function getVltCost() { return Math.round(50 * Math.pow(1.6, state.vaultMult - 1)); }
+
+function popText(txt, x, y) {
+  const el = document.createElement('div');
+  el.className = 'float-txt';
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.textContent = txt;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 700);
+}
+
+function updateUI() {
+  document.getElementById('ui-energy').textContent = `${state.energy} / ${state.maxEnergy}`;
+  document.getElementById('ui-coins').textContent = state.coins.toLocaleString();
+  document.getElementById('ui-blue-gems').textContent = state.blueGems;
+  document.getElementById('ui-red-gems').textContent = state.redGems;
+  document.getElementById('ui-map-name').textContent = MAPS[state.mapIdx].name;
+
+  document.getElementById('lbl-wep-lvl').textContent = `Lv.${state.wepLvl}`;
+  document.getElementById('cost-wep').textContent = getWepCost();
+  document.getElementById('buy-wep').classList.toggle('affordable', state.coins >= getWepCost());
+
+  document.getElementById('lbl-ppl-lvl').textContent = `Lv.${state.pplLvl}`;
+  document.getElementById('cost-ppl').textContent = getPplCost();
+  document.getElementById('buy-ppl').classList.toggle('affordable', state.coins >= getPplCost());
+
+  document.getElementById('lbl-vlt-lvl').textContent = `x${state.vaultMult}`;
+  document.getElementById('cost-vlt').textContent = getVltCost();
+  document.getElementById('buy-vlt').classList.toggle('affordable', state.coins >= getVltCost());
+
+  const maxQ = 4 + Math.min(state.pplLvl, 6);
+  document.getElementById('camp-spear-preview').innerHTML = '🗡️'.repeat(Math.min(maxQ, 5)).split('').map(() => '<div>🗡️</div>').join('');
+  document.getElementById('quiver-stack').innerHTML = Array(Math.max(0, quiver)).fill('<div>🗡️</div>').join('');
+
+  document.querySelectorAll('.skill-slot').forEach((el, i) => {
+    el.classList.toggle('active-skill', i === selectedSkill);
+  });
+}
+
+document.getElementById('play-btn').onclick = startHunt;
+document.getElementById('back-camp-btn').onclick = enterCamp;
+
+document.getElementById('buy-wep').onclick = () => {
+  const c = getWepCost();
+  if (state.coins >= c) { state.coins -= c; state.wepLvl++; save(); updateUI(); }
+};
+document.getElementById('buy-ppl').onclick = () => {
+  const c = getPplCost();
+  if (state.coins >= c) { state.coins -= c; state.pplLvl++; rebuildCamp(); save(); updateUI(); }
+};
+document.getElementById('buy-vlt').onclick = () => {
+  const c = getVltCost();
+  if (state.coins >= c) { state.coins -= c; state.vaultMult++; save(); updateUI(); }
+};
+document.getElementById('btn-map-cycle').onclick = () => {
+  state.mapIdx = (state.mapIdx + 1) % MAPS.length;
+  buildEnvironment(); save(); updateUI();
+};
+document.getElementById('btn-spin').onclick = () => {
+  state.coins += 120 * state.vaultMult;
+  state.redGems += 5;
+  popText(`+${120 * state.vaultMult} 🪙  +5 ♦️`, window.innerWidth * 0.3, 160);
+  save(); updateUI();
+};
+document.getElementById('btn-extra-spear').onclick = () => {
+  if (state.blueGems >= 1) { state.blueGems--; state.pplLvl++; rebuildCamp(); save(); updateUI(); }
+};
+document.querySelectorAll('.skill-slot').forEach(slot => {
+  slot.onclick = () => { selectedSkill = Number(slot.dataset.skill); updateUI(); };
+});
+
+const armoryModal = document.getElementById('armory-modal');
+function renderArmory() {
+  const grid = document.getElementById('armory-grid');
+  grid.innerHTML = '';
+  ARMORY.forEach((w, i) => {
+    const cell = document.createElement('div');
+    cell.className = 'wep-cell' + (state.unlockedWeapons[i] ? ' unlocked' : '') + (state.equippedWeapon === i ? ' selected' : '');
+    cell.textContent = w.icon;
+    cell.onclick = () => {
+      if (state.unlockedWeapons[i]) {
+        state.equippedWeapon = i;
+      } else if (state.redGems >= w.cost) {
+        state.redGems -= w.cost;
+        state.unlockedWeapons[i] = true;
+        state.equippedWeapon = i;
+      }
+      save(); renderArmory(); updateUI();
+    };
+    grid.appendChild(cell);
+  });
+  const cur = ARMORY[state.equippedWeapon];
+  document.getElementById('armory-preview').textContent = cur.icon;
+  document.getElementById('armory-name').textContent = `${cur.name} (${cur.mult}x DMG)`;
+}
+document.getElementById('btn-open-armory').onclick = () => { renderArmory(); armoryModal.style.display = 'flex'; };
+document.getElementById('close-armory').onclick = () => { armoryModal.style.display = 'none'; };
+
+let lastT = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min((now - lastT) / 1000, 0.05);
+  lastT = now;
+
+  if (mode === 'HUNT') {
+    camera.rotation.order = 'YXZ';
+    camera.rotation.y = camYaw;
+    camera.rotation.x = camPitch;
+
+    animals.forEach(a => {
+      a.mesh.position.x += Math.cos(a.dir) * a.speed * dt;
+      a.mesh.position.z += Math.sin(a.dir) * a.speed * dt;
+      a.mesh.rotation.y = -a.dir + Math.PI / 2;
+      if (Math.abs(a.mesh.position.x) > 22 || a.mesh.position.z > -6 || a.mesh.position.z < -55) {
+        a.dir += Math.PI * 0.85;
+      }
+    });
+
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const p = projectiles[i];
+      p.vel.y -= 14 * dt;
+      p.mesh.position.addScaledVector(p.vel, dt);
+      p.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p.vel.clone().normalize());
+
+      let hit = false;
+      for (let j = animals.length - 1; j >= 0; j--) {
+        const a = animals[j];
+        const hitDist = p.aoe ? a.radius + 3.2 : a.radius;
+        if (p.mesh.position.distanceTo(a.mesh.position.clone().add(new THREE.Vector3(0, 0.8, 0))) < hitDist) {
+          a.hp -= p.dmg;
+          popText(`-${p.dmg}`, window.innerWidth / 2, window.innerHeight / 2 - 20);
+          hit = true;
+          if (a.hp <= 0) {
+            const gain = a.type.reward * state.vaultMult;
+            state.coins += gain;
+            popText(`+${gain} 🪙`, window.innerWidth / 2, window.innerHeight / 2 - 50);
+            animalGroup.remove(a.mesh);
+            animals.splice(j, 1);
+            save(); updateUI();
+          }
+          if (!p.aoe) break;
+        }
+      }
+
+      if (hit || p.mesh.position.y <= 0 || p.mesh.position.z < -90) {
+        scene.remove(p.mesh);
+        projectiles.splice(i, 1);
+        if (quiver <= 0 && projectiles.length === 0 && mode === 'HUNT') {
+          setTimeout(enterCamp, 600);
+        }
+      }
+    }
+  }
+
+  renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+buildEnvironment();
+rebuildCamp();
+enterCamp();
+loop(lastT);
+</script>
+</body>
+</html>
